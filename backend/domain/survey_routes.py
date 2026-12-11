@@ -24,3 +24,11 @@ def survey(desk_id:int,body:SurveyInput,_user=Depends(allow("operator"))):
 def readings(key:int,_user=Depends(allow())):
     with transaction() as conn:
         return fold_store.detail(conn,key)
+
+
+@router.get("/fold-surveys/{key}/sample")
+def retained_sample(key:int,_user=Depends(allow())):
+    """The one physical copy this survey retains for the paper mill (or null)."""
+    with transaction() as conn:
+        fold_store.get(conn,key)
+        return {"survey_id": key, "sample": fold_store.sample(conn,key)}

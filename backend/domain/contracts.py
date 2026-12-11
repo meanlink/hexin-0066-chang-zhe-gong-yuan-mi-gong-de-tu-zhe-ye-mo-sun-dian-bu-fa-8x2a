@@ -20,8 +20,15 @@ class SurveyInput(Body):
 
 
 class IssueInput(Body):
-    edition_id: int = Field(ge=1)
-    group_ids: list[int] = Field(min_length=1, max_length=30)
+    """Open a replacement ticket.
+
+    Operators either name the wear groups explicitly (edition_id + group_ids),
+    or let the counter resolve everything from the survey number (survey_id).
+    """
+
+    edition_id: int | None = Field(default=None, ge=1)
+    group_ids: list[int] | None = Field(default=None, min_length=1, max_length=30)
+    survey_id: int | None = Field(default=None, ge=1)
 
 
 class DispatchInput(Body):
